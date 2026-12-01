@@ -3,14 +3,14 @@ import { education, certifications } from '@/data/portfolio'
 </script>
 
 <template>
-  <section id="education" class="scroll-mt-[4.5rem] border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="education-heading">
-    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
-      <div class="mb-10 flex flex-col gap-2.5 md:mb-12">
+  <section id="education" class="scroll-mt-[4.5rem] border-t border-border py-12 sm:py-16 md:py-24" aria-labelledby="education-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
+      <div class="mb-8 flex flex-col gap-2.5 sm:mb-10 md:mb-12">
         <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
-          05 / Credentials
+          06 / Credentials
         </span>
-        <h2 id="education-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+        <h2 id="education-heading" class="font-display text-2xl font-bold leading-tight tracking-tight text-text sm:text-3xl md:text-[2.6rem]">
           Education &amp; Certifications
         </h2>
       </div>
@@ -24,7 +24,7 @@ import { education, certifications } from '@/data/portfolio'
             <article
               v-for="item in education"
               :key="item.degree"
-              class="rounded-sm border border-border border-l-[3px] border-l-accent bg-surface p-6 transition-colors duration-200 hover:border-border-strong hover:border-l-accent hover:bg-surface-elevated"
+              class="rounded-sm border border-border border-l-[3px] border-l-accent bg-surface p-5 transition-colors duration-200 hover:border-border-strong hover:border-l-accent hover:bg-surface-elevated sm:p-6"
             >
               <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span class="font-mono text-xs text-text-dim">{{ item.period }}</span>

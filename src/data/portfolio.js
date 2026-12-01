@@ -18,6 +18,8 @@ export const profile = {
     'Previously, as a Solutions Developer at Aurochs Software, I engineered core sales and stock transfer modules for a Pharma Management system using Vue 3, Quasar, Pinia, FastAPI, and SQLAlchemy, and built analytics dashboards with automated reporting.',
     'My focus sits at the intersection of reliable software engineering and applied AI combining clean frontend architecture, modular Python backends, and practical Machine Learning workflows.',
   ],
+  beyondCode:
+    'Outside of engineering, I follow MotoGP and motorsport, drawn to high-revving engines, riding at the edge of grip, and the grit of riders who push through adversity to make the difference on any machine.',
   highlights: [
     { label: 'Current Study', value: 'Master of Data Science · RMIT' },
     { label: 'Core Stack', value: 'Python · Vue 3 · FastAPI · ML' },
@@ -27,9 +29,17 @@ export const profile = {
     email: 'danishsawant1@gmail.com',
     linkedin: 'https://www.linkedin.com/in/danishsawant93',
     github: 'https://github.com/DanishSawant',
+    leetcode: 'https://leetcode.com/u/danish93/',
+    gfg: 'https://www.geeksforgeeks.org/profile/danish26',
     phones: [
       { label: 'Phone (AU)', display: '+61 0434781279', href: 'tel:+61434781279' },
       { label: 'Phone (IN)', display: '+91 9158806786', href: 'tel:+919158806786' },
+    ],
+    profiles: [
+      { label: 'LinkedIn', handle: 'in/danishsawant93 ↗', href: 'https://www.linkedin.com/in/danishsawant93' },
+      { label: 'GitHub', handle: '@DanishSawant ↗', href: 'https://github.com/DanishSawant' },
+      { label: 'LeetCode', handle: 'u/danish93 ↗', href: 'https://leetcode.com/u/danish93/' },
+      { label: 'GeeksforGeeks', handle: 'danish26 ↗', href: 'https://www.geeksforgeeks.org/profile/danish26' },
     ],
   },
 }
@@ -94,7 +104,7 @@ export const experiences = [
     stack: ['Vue 3', 'Quasar', 'Pinia', 'FastAPI', 'SQLAlchemy', 'Werkzeug', 'Unittest', 'Sonar'],
   },
   {
-    company: 'Kanada Infotech Solutions',
+    company: '21 Tech Labs [Kanada Infotech Solutions]',
     role: 'Web Developer',
     periods: [{ label: 'Intern', range: 'Jan 2025 – Jun 2025' }],
     responsibilities: [
@@ -115,8 +125,8 @@ export const projects = [
     description:
       'A grounded, hallucination-resistant Retrieval-Augmented Generation (RAG) advisory system enabling prospective students to query and compare Master of Data Science entry requirements, fees, and English thresholds across RMIT, Monash University, and the University of Melbourne.',
     highlights: [
-      'Built an end-to-end LangChain LCEL pipeline using local all-MiniLM-L6-v2 HuggingFace embeddings, ChromaDB vector retrieval (top-k=6), Groq LLM inference (temperature=0), FastAPI, and a Vue 3 + Pinia chat interface.',
-      'Engineered a 3-suite evaluation framework achieving a 100% pass rate (30/30 queries), 100% out-of-scope rejection (8/8), 97.73% RAG Triad faithfulness, and 79.96% BERTScore F1.',
+      'Built an end-to-end LangChain pipeline using local all-MiniLM-L6-v2 HuggingFace embeddings, ChromaDB vector retrieval, Groq LLM inference, FastAPI, and a Vue 3 + Pinia chat interface.',
+      'Engineered a 3-suite evaluation framework achieving a 100% pass rate, 100% out-of-scope rejection, 97.73% RAG Triad faithfulness, and 79.96% BERTScore F1.',
       'Automated export of LaTeX tables and 300 DPI Matplotlib evaluation charts for quantitative reporting.',
     ],
     stack: [
@@ -216,4 +226,85 @@ export const certifications = [
   { title: 'Full Stack Development Java', issuer: 'Unstop' },
   { title: 'MATLAB Onramp', issuer: 'MATLAB MathWorks' },
 ]
+
+/**
+ * Chronological academic & career milestones for the horizontal Timeline section.
+ * Paste each institution or company logo path/URL into `logoUrl` (for example,
+ * '/images/logos/rmit.png' for files inside public/images/logos/).
+ */
+export const journeyTimeline = [
+  {
+    id: 'school',
+    period: '2019',
+    type: 'School',
+    institution: "St. Arnold's Central School",
+    role: '10th – CBSE',
+    location: 'Pune, Maharashtra',
+    highlight: '91.6%',
+    logoUrl: `${import.meta.env.BASE_URL}images/logos/arnolds.png`,
+    logoBg: 'bg-white',
+    fallbackCode: 'SA',
+  },
+  {
+    id: 'junior-college',
+    period: '2021',
+    type: 'Junior College',
+    institution: 'Rao Junior College of Arts and Science',
+    role: '12th – HSC',
+    location: 'Pune, Maharashtra',
+    highlight: '91.6%',
+    logoUrl: `${import.meta.env.BASE_URL}images/logos/rjcs.png`,
+    logoBg: 'bg-white',
+    fallbackCode: 'RJ',
+  },
+  {
+    id: 'btech',
+    period: '2021 – 2025',
+    type: 'Undergraduate',
+    institution: 'MIT ADT University',
+    role: 'B.Tech in Computer Science & Engineering',
+    location: 'Pune, Maharashtra',
+    highlight: 'CGPA: 8.39',
+    logoUrl: `${import.meta.env.BASE_URL}images/logos/mitadt.png`,
+    logoBg: 'bg-white',
+    fallbackCode: 'MIT',
+  },
+  {
+    id: 'kanada',
+    period: 'Jan 2025 – Jun 2025',
+    type: 'Internship',
+    institution: '21 Tech Labs [Kanada Infotech Solutions]',
+    role: 'Web Developer Intern',
+    location: 'India',
+    highlight: 'SvelteKit',
+    logoUrl: `${import.meta.env.BASE_URL}images/logos/21techlabs.png`,
+    logoBg: 'bg-black',
+    fallbackCode: 'KI',
+  },
+  {
+    id: 'aurochs',
+    period: 'Jul 2025 – Jan 2026',
+    type: 'Industry',
+    institution: 'Aurochs Software',
+    role: 'Solutions Developer (Intern → Full-Time)',
+    location: 'India',
+    highlight: 'Vue 3 & FastAPI',
+    logoUrl: `${import.meta.env.BASE_URL}images/logos/aurochs.png`,
+    logoBg: 'bg-white',
+    fallbackCode: 'AS',
+  },
+  {
+    id: 'rmit',
+    period: '2026 – 2028',
+    type: 'Postgraduate',
+    institution: 'RMIT University',
+    role: 'Master of Data Science',
+    location: 'Melbourne, Australia',
+    highlight: 'In Progress',
+    logoUrl: `${import.meta.env.BASE_URL}images/logos/rmit.png`,
+    logoBg: 'bg-white',
+    fallbackCode: 'RMIT',
+  },
+]
+
 

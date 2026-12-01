@@ -21,14 +21,14 @@ const focusPillars = [
 </script>
 
 <template>
-  <section id="about" class="scroll-mt-[4.5rem] border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="about-heading">
-    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
-      <div class="mb-10 flex flex-col gap-2.5 md:mb-12">
+  <section id="about" class="scroll-mt-[4.5rem] border-t border-border bg-bg-alt py-12 sm:py-16 md:py-24" aria-labelledby="about-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
+      <div class="mb-8 flex flex-col gap-2.5 sm:mb-10 md:mb-12">
         <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
           01 / About
         </span>
-        <h2 id="about-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+        <h2 id="about-heading" class="font-display text-2xl font-bold leading-tight tracking-tight text-text sm:text-3xl md:text-[2.6rem]">
           Engineering with precision and analytical depth
         </h2>
       </div>
@@ -37,6 +37,15 @@ const focusPillars = [
         <div class="grid gap-4 text-[1.03125rem] text-text-muted">
           <p v-for="(paragraph, idx) in profile.aboutParagraphs" :key="idx">
             {{ paragraph }}
+          </p>
+          <p
+            v-if="profile.beyondCode"
+            class="mt-2 border-t border-border pt-4 text-[0.95rem] text-text-muted"
+          >
+            <span class="mr-2 font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              Off the Clock //
+            </span>
+            {{ profile.beyondCode }}
           </p>
         </div>
 

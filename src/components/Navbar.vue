@@ -4,6 +4,7 @@ import { profile } from '@/data/portfolio'
 
 const navItems = [
   { label: 'About', href: '#about' },
+  { label: 'Journey', href: '#journey' },
   { label: 'Skills', href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
@@ -43,7 +44,7 @@ onUnmounted(() => {
       aria-hidden="true"
     ></div>
 
-    <div class="mx-auto flex h-[4.5rem] w-full max-w-[1140px] items-center justify-between gap-6 px-5 sm:px-6">
+    <div class="mx-auto flex h-[4.5rem] w-full max-w-[1140px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-6">
       <a
         href="#hero"
         class="inline-flex items-center gap-3 font-display font-bold tracking-tight"
@@ -60,7 +61,7 @@ onUnmounted(() => {
 
       <button
         type="button"
-        class="flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-sm border border-border p-2 md:hidden"
+        class="flex h-10 w-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-sm border border-border p-2 lg:hidden"
         :aria-expanded="isMenuOpen"
         aria-controls="primary-navigation"
         aria-label="Toggle navigation menu"
@@ -78,15 +79,15 @@ onUnmounted(() => {
 
       <nav
         id="primary-navigation"
-        class="absolute top-[calc(4.5rem+2px)] right-0 left-0 flex-col items-stretch gap-4 border-b border-border bg-bg-alt px-6 pt-5 pb-6 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-none md:bg-transparent md:p-0"
+        class="absolute top-[calc(4.5rem+2px)] right-0 left-0 max-h-[calc(100dvh-4.5rem)] flex-col items-stretch gap-4 overflow-y-auto border-b border-border bg-bg-alt/95 px-6 pt-5 pb-6 backdrop-blur-md lg:static lg:flex lg:max-h-none lg:flex-row lg:items-center lg:gap-7 lg:overflow-visible lg:border-none lg:bg-transparent lg:p-0 lg:backdrop-blur-none"
         :class="isMenuOpen ? 'flex' : 'hidden'"
         aria-label="Primary navigation"
       >
-        <ul class="flex flex-col items-start gap-3 md:flex-row md:items-center md:gap-6">
+        <ul class="flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:gap-6">
           <li v-for="item in navItems" :key="item.href">
             <a
               :href="item.href"
-              class="relative py-1.5 text-base font-medium text-text-muted transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-150 hover:text-text hover:after:origin-left hover:after:scale-x-100 focus-visible:text-text focus-visible:after:scale-x-100 md:py-1 md:text-sm"
+              class="relative py-1.5 text-base font-medium text-text-muted transition-colors duration-150 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-150 hover:text-text hover:after:origin-left hover:after:scale-x-100 focus-visible:text-text focus-visible:after:scale-x-100 lg:py-1 lg:text-sm"
               @click="closeMenu"
             >
               {{ item.label }}

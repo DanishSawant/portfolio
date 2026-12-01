@@ -3,15 +3,15 @@ import { projects, profile } from '@/data/portfolio'
 </script>
 
 <template>
-  <section id="projects" class="scroll-mt-[4.5rem] border-t border-border py-16 md:py-24" aria-labelledby="projects-heading">
-    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-5 md:mb-12">
+  <section id="projects" class="scroll-mt-[4.5rem] border-t border-border bg-bg-alt py-12 sm:py-16 md:py-24" aria-labelledby="projects-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-4 sm:px-6">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10 md:mb-12">
         <div class="flex flex-col gap-2.5">
           <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
             <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
-            04 / Selected Work
+            05 / Selected Work
           </span>
-          <h2 id="projects-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+          <h2 id="projects-heading" class="font-display text-2xl font-bold leading-tight tracking-tight text-text sm:text-3xl md:text-[2.6rem]">
             Featured Projects
           </h2>
         </div>
@@ -20,19 +20,19 @@ import { projects, profile } from '@/data/portfolio'
           :href="profile.links.github"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-sm border border-border-strong px-5 py-2.5 font-display text-sm font-semibold text-text transition-colors duration-150 hover:border-accent hover:bg-accent/10 hover:text-white"
+          class="inline-flex w-full items-center justify-center rounded-sm border border-border-strong px-5 py-2.5 font-display text-sm font-semibold text-text transition-colors duration-150 hover:border-accent hover:bg-accent/10 hover:text-white sm:w-auto"
         >
           All Repositories on GitHub ↗
         </a>
       </div>
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
         <article
           v-for="(project, idx) in projects"
           :key="project.title"
-          class="flex flex-col rounded-sm border border-border border-t-2 border-t-border-strong bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:border-t-accent hover:bg-surface-elevated sm:p-7"
+          class="flex flex-col rounded-sm border border-border border-t-2 border-t-border-strong bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:border-t-accent hover:bg-surface-elevated sm:p-7"
         >
-          <div class="mb-4 flex items-center justify-between">
+          <div class="mb-4 flex items-center justify-between gap-2">
             <span class="bg-accent px-2.5 py-0.5 font-mono text-sm font-semibold text-white [clip-path:polygon(0_0,calc(100%-6px)_0,100%_6px,100%_100%,0_100%)]">
               0{{ idx + 1 }}
             </span>
@@ -42,7 +42,7 @@ import { projects, profile } from '@/data/portfolio'
           <p class="mb-1.5 font-mono text-xs uppercase tracking-[0.08em] text-accent">
             {{ project.category }}
           </p>
-          <h3 class="mb-3 font-display text-2xl font-bold text-white">{{ project.title }}</h3>
+          <h3 class="mb-3 font-display text-xl font-bold text-white sm:text-2xl">{{ project.title }}</h3>
           <p class="mb-4 text-text-muted">{{ project.description }}</p>
 
           <ul class="mb-6 grid gap-2">
