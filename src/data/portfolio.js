@@ -108,10 +108,10 @@ export const experiences = [
     role: 'Web Developer',
     periods: [{ label: 'Intern', range: 'Jan 2025 – Jun 2025' }],
     responsibilities: [
+      'Worked on a music school management platform for handling student enrollments, subscriptions, and administrative workflows.',
       'Built responsive web interfaces using SvelteKit, optimizing performance across all device types.',
       'Integrated RESTful APIs with robust error handling and real-time state management for dynamic data fetching.',
-      'Collaborated cross-functionally with UI/UX and backend teams to transform mockups into high-performance apps.',
-      'Worked on a music school management platform for handling student enrollments, subscriptions, and administrative workflows.',
+      'Collaborated cross-functionally with UI/UX and backend teams to transform mockups into high-performance apps.'
     ],
     stack: ['SvelteKit', 'RESTful APIs', 'JavaScript', 'State Management'],
   },
