@@ -111,9 +111,9 @@ export const experiences = [
       'Built responsive web interfaces using SvelteKit, optimizing performance across all device types.',
       'Integrated RESTful APIs with robust error handling and real-time state management for dynamic data fetching.',
       'Collaborated cross-functionally with UI/UX and backend teams to transform mockups into high-performance apps.',
-      'Contributed to Maya AI, gaining full-stack exposure and integrating Machine Learning functionalities.',
+      'Worked on a music school management platform for handling student enrollments, subscriptions, and administrative workflows.',
     ],
-    stack: ['SvelteKit', 'RESTful APIs', 'JavaScript', 'Machine Learning Integration'],
+    stack: ['SvelteKit', 'RESTful APIs', 'JavaScript', 'State Management'],
   },
 ]
 
