@@ -27,6 +27,10 @@ export const profile = {
     email: 'danishsawant1@gmail.com',
     linkedin: 'https://www.linkedin.com/in/danishsawant93',
     github: 'https://github.com/DanishSawant',
+    phones: [
+      { label: 'Phone (AU)', display: '+61 0434781279', href: 'tel:+61434781279' },
+      { label: 'Phone (IN)', display: '+91 9158806786', href: 'tel:+919158806786' },
+    ],
   },
 }
 
@@ -37,13 +41,28 @@ export const skillGroups = [
   },
   {
     category: 'Frameworks & Libraries',
-    items: ['Vue 3', 'Quasar', 'Pinia', 'FastAPI', 'SvelteKit', 'Streamlit', 'SQLAlchemy', 'Werkzeug'],
+    items: [
+      'Vue 3',
+      'Quasar',
+      'Pinia',
+      'FastAPI',
+      'Flask',
+      'SvelteKit',
+      'Streamlit',
+      'SQLAlchemy',
+      'Werkzeug',
+    ],
   },
   {
     category: 'Data Science & AI',
     items: [
       'Machine Learning',
       'Deep Learning',
+      'RAG Systems',
+      'LangChain',
+      'HuggingFace',
+      'Scikit-learn',
+      'Pandas & NumPy',
       'Data Analysis',
       'Feature Engineering',
       'Data Preprocessing',
@@ -53,7 +72,7 @@ export const skillGroups = [
   },
   {
     category: 'Databases & Tooling',
-    items: ['MongoDB', 'Tableau', 'Unittest', 'Sonar', 'RESTful APIs'],
+    items: ['ChromaDB', 'MongoDB', 'Tableau', 'Unittest', 'Sonar', 'RESTful APIs'],
   },
 ]
 
@@ -90,6 +109,31 @@ export const experiences = [
 
 export const projects = [
   {
+    title: 'Study Abroad AI Academic Advisor',
+    period: 'Aug 2026 – Oct 2026',
+    category: 'Applied AI & Test-Driven RAG',
+    description:
+      'A grounded, hallucination-resistant Retrieval-Augmented Generation (RAG) advisory system enabling prospective students to query and compare Master of Data Science entry requirements, fees, and English thresholds across RMIT, Monash University, and the University of Melbourne.',
+    highlights: [
+      'Built an end-to-end LangChain LCEL pipeline using local all-MiniLM-L6-v2 HuggingFace embeddings, ChromaDB vector retrieval (top-k=6), Groq LLM inference (temperature=0), FastAPI, and a Vue 3 + Pinia chat interface.',
+      'Engineered a 3-suite evaluation framework achieving a 100% pass rate (30/30 queries), 100% out-of-scope rejection (8/8), 97.73% RAG Triad faithfulness, and 79.96% BERTScore F1.',
+      'Automated export of LaTeX tables and 300 DPI Matplotlib evaluation charts for quantitative reporting.',
+    ],
+    stack: [
+      'Python',
+      'LangChain',
+      'ChromaDB',
+      'HuggingFace',
+      'Groq API',
+      'FastAPI',
+      'Vue 3',
+      'Pinia',
+      'ROUGE & BERTScore',
+    ],
+    githubUrl: '',
+    demoUrl: '',
+  },
+  {
     title: 'Medidoc Predictions & DocAI',
     period: 'Jul 2024 – Oct 2024',
     category: 'Machine Learning & Multimodal AI',
@@ -118,7 +162,20 @@ export const projects = [
     githubUrl: '',
     demoUrl: '',
   },
-  // Add your Australia Masters RAG Model project entry here once confirmed with exact repo/stack details.
+  {
+    title: 'Car Price Predictor',
+    period: 'Aug 2023 – Nov 2023',
+    category: 'Machine Learning & Web App',
+    description:
+      'A predictive analytics web application estimating used car resale prices from manufacturer, model, purchase year, fuel type, and kilometers driven.',
+    highlights: [
+      'Scraped, cleaned, and analyzed noisy real-world automotive listings from Quikr.com using Pandas and NumPy.',
+      'Trained a Scikit-learn Linear Regression model achieving a 0.92 R² score and served predictions via a Flask web interface.',
+    ],
+    stack: ['Python', 'Scikit-learn', 'Linear Regression', 'Pandas', 'NumPy', 'Flask'],
+    githubUrl: '',
+    demoUrl: '',
+  },
 ]
 
 export const education = [

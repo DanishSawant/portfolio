@@ -3,55 +3,76 @@ import { projects, profile } from '@/data/portfolio'
 </script>
 
 <template>
-  <section id="projects" class="section" aria-labelledby="projects-heading">
-    <div class="container">
-      <div class="section-header projects-header">
-        <div>
-          <span class="section-kicker">04 / Selected Work</span>
-          <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+  <section id="projects" class="scroll-mt-[4.5rem] border-t border-border py-16 md:py-24" aria-labelledby="projects-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-5 md:mb-12">
+        <div class="flex flex-col gap-2.5">
+          <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+            <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
+            04 / Selected Work
+          </span>
+          <h2 id="projects-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+            Featured Projects
+          </h2>
         </div>
 
         <a
           :href="profile.links.github"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--ghost"
+          class="inline-flex items-center justify-center rounded-sm border border-border-strong px-5 py-2.5 font-display text-sm font-semibold text-text transition-colors duration-150 hover:border-accent hover:bg-accent/10 hover:text-white"
         >
           All Repositories on GitHub ↗
         </a>
       </div>
 
-      <div class="projects-grid">
-        <article v-for="(project, idx) in projects" :key="project.title" class="card project-card">
-          <div class="project-top">
-            <span class="project-index">0{{ idx + 1 }}</span>
-            <span class="project-period">{{ project.period }}</span>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article
+          v-for="(project, idx) in projects"
+          :key="project.title"
+          class="flex flex-col rounded-sm border border-border border-t-2 border-t-border-strong bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:border-t-accent hover:bg-surface-elevated sm:p-7"
+        >
+          <div class="mb-4 flex items-center justify-between">
+            <span class="bg-accent px-2.5 py-0.5 font-mono text-sm font-semibold text-white [clip-path:polygon(0_0,calc(100%-6px)_0,100%_6px,100%_100%,0_100%)]">
+              0{{ idx + 1 }}
+            </span>
+            <span class="font-mono text-xs text-text-dim">{{ project.period }}</span>
           </div>
 
-          <p class="project-category">{{ project.category }}</p>
-          <h3 class="project-title">{{ project.title }}</h3>
-          <p class="project-description">{{ project.description }}</p>
+          <p class="mb-1.5 font-mono text-xs uppercase tracking-[0.08em] text-accent">
+            {{ project.category }}
+          </p>
+          <h3 class="mb-3 font-display text-2xl font-bold text-white">{{ project.title }}</h3>
+          <p class="mb-4 text-text-muted">{{ project.description }}</p>
 
-          <ul class="project-highlights">
-            <li v-for="(item, hIdx) in project.highlights" :key="hIdx">
+          <ul class="mb-6 grid gap-2">
+            <li
+              v-for="(item, hIdx) in project.highlights"
+              :key="hIdx"
+              class="relative pl-4 text-[0.9375rem] text-text-muted before:absolute before:top-2.5 before:left-0 before:h-0.5 before:w-1.5 before:bg-accent"
+            >
               {{ item }}
             </li>
           </ul>
 
-          <footer class="project-footer">
-            <ul class="project-stack" aria-label="Project technologies">
-              <li v-for="tech in project.stack" :key="tech" class="tag">
+          <footer class="mt-auto grid gap-4 border-t border-border pt-4">
+            <ul class="flex flex-wrap gap-1.5" aria-label="Project technologies">
+              <li
+                v-for="tech in project.stack"
+                :key="tech"
+                class="inline-flex items-center rounded-xs border border-border bg-bg px-2.5 py-1 font-mono text-xs font-medium text-text-muted"
+              >
                 {{ tech }}
               </li>
             </ul>
 
-            <div v-if="project.githubUrl || project.demoUrl" class="project-links">
+            <div v-if="project.githubUrl || project.demoUrl" class="flex flex-wrap gap-4">
               <a
                 v-if="project.githubUrl"
                 :href="project.githubUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-link"
+                class="font-mono text-xs font-semibold text-text transition-colors duration-150 hover:text-accent"
               >
                 Source Code ↗
               </a>
@@ -60,7 +81,7 @@ import { projects, profile } from '@/data/portfolio'
                 :href="project.demoUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-link project-link--primary"
+                class="font-mono text-xs font-semibold text-accent transition-colors duration-150 hover:text-accent-hover"
               >
                 Live Demo ↗
               </a>
@@ -71,140 +92,3 @@ import { projects, profile } from '@/data/portfolio'
     </div>
   </section>
 </template>
-
-<style scoped>
-.projects-header {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.25rem;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  border-top: 2px solid var(--color-border-strong);
-}
-
-.project-card:hover {
-  border-top-color: var(--color-accent);
-  transform: translateY(-2px);
-}
-
-.project-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-}
-
-.project-index {
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-  background-color: var(--color-accent);
-  padding: 0.2rem 0.55rem;
-  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
-}
-
-.project-period {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-dim);
-}
-
-.project-category {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-  margin-bottom: 0.4rem;
-}
-
-.project-title {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
-}
-
-.project-description {
-  color: var(--color-text-muted);
-  margin-bottom: 1rem;
-}
-
-.project-highlights {
-  display: grid;
-  gap: 0.55rem;
-  margin-bottom: 1.5rem;
-}
-
-.project-highlights li {
-  position: relative;
-  padding-left: 1.05rem;
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
-.project-highlights li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.62rem;
-  width: 0.4rem;
-  height: 2px;
-  background-color: var(--color-accent);
-}
-
-.project-footer {
-  margin-top: auto;
-  display: grid;
-  gap: 1rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.project-link {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text);
-  transition: color var(--transition-fast);
-}
-
-.project-link:hover {
-  color: var(--color-accent);
-}
-
-.project-link--primary {
-  color: var(--color-accent);
-}
-
-@media (max-width: 820px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

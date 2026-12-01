@@ -18,46 +18,69 @@ async function copyEmail() {
 </script>
 
 <template>
-  <section id="contact" class="section" aria-labelledby="contact-heading">
-    <div class="container">
-      <div class="contact-box">
-        <div class="contact-intro">
-          <span class="section-kicker">06 / Contact</span>
-          <h2 id="contact-heading" class="section-title">Let's build something impactful</h2>
-          <p class="contact-copy">
+  <section id="contact" class="scroll-mt-[4.5rem] border-t border-border py-16 md:py-24" aria-labelledby="contact-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
+      <div class="grid grid-cols-1 items-center gap-8 rounded-sm border border-border-strong border-l-4 border-l-accent bg-gradient-to-br from-surface to-accent/10 p-7 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <div>
+          <span class="mb-2.5 inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+            <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
+            06 / Contact
+          </span>
+          <h2 id="contact-heading" class="mb-3 font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+            Let's build something impactful
+          </h2>
+          <p class="max-w-[48ch] text-text-muted">
             Open to software engineering, data science, and applied AI opportunities. Reach out
             directly via email or connect on LinkedIn and GitHub.
           </p>
         </div>
 
-        <div class="contact-actions">
-          <div class="email-group">
-            <a :href="`mailto:${profile.links.email}`" class="btn btn--primary">
+        <div class="grid gap-5">
+          <div class="flex flex-wrap gap-3">
+            <a
+              :href="`mailto:${profile.links.email}`"
+              class="inline-flex items-center justify-center bg-accent px-6 py-3 font-display text-[0.9375rem] font-semibold text-white transition-all duration-150 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,0_100%)] hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_8px_24px_rgba(225,6,0,0.28)]"
+            >
               {{ profile.links.email }}
             </a>
-            <button type="button" class="btn btn--ghost" @click="copyEmail">
+            <button
+              type="button"
+              class="inline-flex cursor-pointer items-center justify-center rounded-sm border border-border-strong px-5 py-3 font-display text-[0.9375rem] font-semibold text-text transition-colors duration-150 hover:border-accent hover:bg-accent/10 hover:text-white"
+              @click="copyEmail"
+            >
               {{ copied ? 'Copied!' : 'Copy Email' }}
             </button>
           </div>
 
-          <div class="social-links">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a
+              v-for="phone in profile.links.phones"
+              :key="phone.href"
+              :href="phone.href"
+              class="flex flex-col gap-0.5 rounded-xs border border-border bg-bg px-4 py-3.5 transition-colors duration-150 hover:border-accent hover:bg-surface-elevated"
+            >
+              <span class="font-mono text-xs uppercase tracking-[0.08em] text-text-dim">
+                {{ phone.label }}
+              </span>
+              <span class="text-[0.9375rem] font-semibold text-text">{{ phone.display }}</span>
+            </a>
             <a
               :href="profile.links.linkedin"
               target="_blank"
               rel="noopener noreferrer"
-              class="social-card"
+              class="flex flex-col gap-0.5 rounded-xs border border-border bg-bg px-4 py-3.5 transition-colors duration-150 hover:border-accent hover:bg-surface-elevated"
             >
-              <span class="social-label">LinkedIn</span>
-              <span class="social-handle">in/danishsawant93 ↗</span>
+              <span class="font-mono text-xs uppercase tracking-[0.08em] text-text-dim">LinkedIn</span>
+              <span class="text-[0.9375rem] font-semibold text-text">in/danishsawant93 ↗</span>
             </a>
             <a
               :href="profile.links.github"
               target="_blank"
               rel="noopener noreferrer"
-              class="social-card"
+              class="flex flex-col gap-0.5 rounded-xs border border-border bg-bg px-4 py-3.5 transition-colors duration-150 hover:border-accent hover:bg-surface-elevated"
             >
-              <span class="social-label">GitHub</span>
-              <span class="social-handle">@DanishSawant ↗</span>
+              <span class="font-mono text-xs uppercase tracking-[0.08em] text-text-dim">GitHub</span>
+              <span class="text-[0.9375rem] font-semibold text-text">@DanishSawant ↗</span>
             </a>
           </div>
         </div>
@@ -65,87 +88,3 @@ async function copyEmail() {
     </div>
   </section>
 </template>
-
-<style scoped>
-.contact-box {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
-  padding: clamp(1.75rem, 4vw, 3rem);
-  background: linear-gradient(
-    135deg,
-    var(--color-surface) 0%,
-    rgba(225, 6, 0, 0.08) 100%
-  );
-  border: 1px solid var(--color-border-strong);
-  border-left: 4px solid var(--color-accent);
-  border-radius: var(--radius-sm);
-}
-
-.contact-copy {
-  color: var(--color-text-muted);
-  max-width: 48ch;
-  margin-top: -0.75rem;
-}
-
-.contact-actions {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.email-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.social-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.social-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.9rem 1rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  transition: border-color var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-.social-card:hover {
-  border-color: var(--color-accent);
-  background-color: var(--color-surface-elevated);
-}
-
-.social-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-text-dim);
-}
-
-.social-handle {
-  font-weight: 600;
-  color: var(--color-text);
-  font-size: 0.9375rem;
-}
-
-@media (max-width: 860px) {
-  .contact-box {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .social-links {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

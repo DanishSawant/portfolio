@@ -3,22 +3,35 @@ import { skillGroups } from '@/data/portfolio'
 </script>
 
 <template>
-  <section id="skills" class="section" aria-labelledby="skills-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">02 / Technical Stack</span>
-        <h2 id="skills-heading" class="section-title">Skills &amp; Technologies</h2>
+  <section id="skills" class="scroll-mt-[4.5rem] border-t border-border py-16 md:py-24" aria-labelledby="skills-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
+      <div class="mb-10 flex flex-col gap-2.5 md:mb-12">
+        <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+          <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
+          02 / Technical Stack
+        </span>
+        <h2 id="skills-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+          Skills &amp; Technologies
+        </h2>
       </div>
 
-      <div class="skills-grid">
-        <article v-for="(group, idx) in skillGroups" :key="group.category" class="card skill-card">
-          <div class="skill-card-head">
-            <span class="skill-index">0{{ idx + 1 }}</span>
-            <h3 class="skill-category">{{ group.category }}</h3>
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <article
+          v-for="(group, idx) in skillGroups"
+          :key="group.category"
+          class="group rounded-sm border border-border border-t-2 border-t-border-strong bg-surface p-6 transition-colors duration-200 hover:border-border-strong hover:border-t-accent hover:bg-surface-elevated"
+        >
+          <div class="mb-4 flex items-center gap-3">
+            <span class="font-mono text-xs font-semibold text-accent">0{{ idx + 1 }}</span>
+            <h3 class="font-display text-lg font-bold text-text">{{ group.category }}</h3>
           </div>
 
-          <ul class="skill-list">
-            <li v-for="skill in group.items" :key="skill" class="tag">
+          <ul class="flex flex-wrap gap-2">
+            <li
+              v-for="skill in group.items"
+              :key="skill"
+              class="inline-flex items-center rounded-xs border border-border bg-bg px-2.5 py-1 font-mono text-xs font-medium text-text-muted transition-colors duration-150 group-hover:border-border-strong group-hover:text-text"
+            >
               {{ skill }}
             </li>
           </ul>
@@ -27,58 +40,3 @@ import { skillGroups } from '@/data/portfolio'
     </div>
   </section>
 </template>
-
-<style scoped>
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.skill-card {
-  position: relative;
-  border-top: 2px solid var(--color-border-strong);
-}
-
-.skill-card:hover {
-  border-top-color: var(--color-accent);
-}
-
-.skill-card-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.15rem;
-}
-
-.skill-index {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent);
-}
-
-.skill-category {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-}
-
-.skill-card:hover .tag {
-  border-color: var(--color-border-strong);
-  color: var(--color-text);
-}
-
-@media (max-width: 720px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>

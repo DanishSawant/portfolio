@@ -3,39 +3,60 @@ import { experiences } from '@/data/portfolio'
 </script>
 
 <template>
-  <section id="experience" class="section section--alt" aria-labelledby="experience-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">03 / Experience</span>
-        <h2 id="experience-heading" class="section-title">Work Experience</h2>
+  <section id="experience" class="scroll-mt-[4.5rem] border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="experience-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
+      <div class="mb-10 flex flex-col gap-2.5 md:mb-12">
+        <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+          <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
+          03 / Experience
+        </span>
+        <h2 id="experience-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+          Work Experience
+        </h2>
       </div>
 
-      <ol class="timeline">
-        <li v-for="exp in experiences" :key="exp.company" class="timeline-item">
-          <div class="timeline-marker" aria-hidden="true"></div>
-          <article class="card experience-card">
-            <header class="exp-header">
+      <ol class="relative grid gap-8 pl-5 before:absolute before:top-2 before:bottom-2 before:left-[0.35rem] before:w-0.5 before:bg-gradient-to-b before:from-accent before:to-border sm:pl-7">
+        <li v-for="exp in experiences" :key="exp.company" class="relative">
+          <div
+            class="absolute top-6 -left-5 h-3 w-3 border-2 border-bg-alt bg-accent shadow-[0_0_0_3px_rgba(225,6,0,0.12)] sm:-left-7"
+            aria-hidden="true"
+          ></div>
+
+          <article class="rounded-sm border border-border bg-surface p-6 transition-colors duration-200 hover:border-border-strong hover:bg-surface-elevated sm:p-7">
+            <header class="mb-5 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
               <div>
-                <h3 class="exp-role">{{ exp.role }}</h3>
-                <p class="exp-company">{{ exp.company }}</p>
+                <h3 class="font-display text-xl font-bold text-white sm:text-2xl">{{ exp.role }}</h3>
+                <p class="mt-0.5 text-base font-semibold text-accent">{{ exp.company }}</p>
               </div>
 
-              <div class="exp-periods">
-                <span v-for="period in exp.periods" :key="period.range" class="period-badge">
-                  <span class="period-type">{{ period.label }}</span>
-                  <span class="period-range">{{ period.range }}</span>
+              <div class="flex flex-col items-start gap-1.5 sm:items-end">
+                <span
+                  v-for="period in exp.periods"
+                  :key="period.range"
+                  class="inline-flex items-center gap-2 rounded-xs border border-border bg-bg px-2.5 py-1 font-mono text-xs"
+                >
+                  <span class="font-semibold uppercase text-accent">{{ period.label }}</span>
+                  <span class="text-text-muted">{{ period.range }}</span>
                 </span>
               </div>
             </header>
 
-            <ul class="exp-bullets">
-              <li v-for="(item, idx) in exp.responsibilities" :key="idx">
+            <ul class="mb-6 grid gap-2.5">
+              <li
+                v-for="(item, idx) in exp.responsibilities"
+                :key="idx"
+                class="relative pl-4.5 text-[0.96875rem] text-text-muted before:absolute before:top-2.5 before:left-0 before:h-0.5 before:w-2 before:bg-accent"
+              >
                 {{ item }}
               </li>
             </ul>
 
-            <ul class="exp-stack" aria-label="Technologies used">
-              <li v-for="tech in exp.stack" :key="tech" class="tag">
+            <ul class="flex flex-wrap gap-2" aria-label="Technologies used">
+              <li
+                v-for="tech in exp.stack"
+                :key="tech"
+                class="inline-flex items-center rounded-xs border border-border bg-bg px-2.5 py-1 font-mono text-xs font-medium text-text-muted"
+              >
                 {{ tech }}
               </li>
             </ul>
@@ -45,134 +66,3 @@ import { experiences } from '@/data/portfolio'
     </div>
   </section>
 </template>
-
-<style scoped>
-.timeline {
-  position: relative;
-  display: grid;
-  gap: 2rem;
-  padding-left: 1.75rem;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 0.35rem;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  width: 2px;
-  background: linear-gradient(180deg, var(--color-accent), var(--color-border));
-}
-
-.timeline-item {
-  position: relative;
-}
-
-.timeline-marker {
-  position: absolute;
-  left: -1.75rem;
-  top: 1.55rem;
-  width: 0.8rem;
-  height: 0.8rem;
-  background-color: var(--color-accent);
-  border: 2px solid var(--color-bg-alt);
-  box-shadow: 0 0 0 3px var(--color-accent-subtle);
-}
-
-.exp-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.exp-role {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.exp-company {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  margin-top: 0.15rem;
-}
-
-.exp-periods {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.45rem;
-}
-
-.period-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  padding: 0.25rem 0.6rem;
-}
-
-.period-type {
-  color: var(--color-accent);
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.period-range {
-  color: var(--color-text-muted);
-}
-
-.exp-bullets {
-  display: grid;
-  gap: 0.65rem;
-  margin-bottom: 1.35rem;
-}
-
-.exp-bullets li {
-  position: relative;
-  padding-left: 1.15rem;
-  color: var(--color-text-muted);
-  font-size: 0.96875rem;
-}
-
-.exp-bullets li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.65rem;
-  width: 0.45rem;
-  height: 2px;
-  background-color: var(--color-accent);
-}
-
-.exp-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-@media (max-width: 680px) {
-  .timeline {
-    padding-left: 1.25rem;
-  }
-
-  .timeline-marker {
-    left: -1.25rem;
-  }
-
-  .exp-periods {
-    align-items: flex-start;
-  }
-}
-</style>

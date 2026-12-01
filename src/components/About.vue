@@ -4,43 +4,56 @@ import { profile } from '@/data/portfolio'
 const focusPillars = [
   {
     index: '01',
-    title: 'Full-Stack Engineering',
-    detail: 'Vue 3, Quasar, Pinia, FastAPI, SQLAlchemy, and secure RESTful APIs.',
+    title: 'Data Science & ML',
+    detail: 'Feature engineering, data preprocessing, classical ML, and neural networks.',
   },
   {
     index: '02',
-    title: 'Data Science & ML',
-    detail: 'Feature engineering, preprocessing, classical ML, and neural networks.',
+    title: 'Applied AI Systems',
+    detail: 'Test-driven RAG pipelines, ChromaDB retrieval, multimodal Gemini API, and Streamlit.',
   },
   {
     index: '03',
-    title: 'Applied AI Systems',
-    detail: 'Multimodal Gemini API integrations, Streamlit interfaces, and RAG workflows.',
+    title: 'Full-Stack Engineering',
+    detail: 'Vue 3, Quasar, Pinia, FastAPI, SQLAlchemy, and secure RESTful APIs.',
   },
 ]
 </script>
 
 <template>
-  <section id="about" class="section section--alt" aria-labelledby="about-heading">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">01 / About</span>
-        <h2 id="about-heading" class="section-title">Engineering with precision and analytical depth</h2>
+  <section id="about" class="scroll-mt-[4.5rem] border-t border-border bg-bg-alt py-16 md:py-24" aria-labelledby="about-heading">
+    <div class="mx-auto w-full max-w-[1140px] px-5 sm:px-6">
+      <div class="mb-10 flex flex-col gap-2.5 md:mb-12">
+        <span class="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+          <span class="inline-block h-0.5 w-7 bg-accent" aria-hidden="true"></span>
+          01 / About
+        </span>
+        <h2 id="about-heading" class="font-display text-3xl font-bold leading-tight tracking-tight text-text md:text-[2.6rem]">
+          Engineering with precision and analytical depth
+        </h2>
       </div>
 
-      <div class="about-grid">
-        <div class="about-copy">
+      <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[1.15fr_0.95fr] lg:gap-14">
+        <div class="grid gap-4 text-[1.03125rem] text-text-muted">
           <p v-for="(paragraph, idx) in profile.aboutParagraphs" :key="idx">
             {{ paragraph }}
           </p>
         </div>
 
-        <div class="about-pillars">
-          <article v-for="pillar in focusPillars" :key="pillar.index" class="card pillar-card">
-            <span class="pillar-index">{{ pillar.index }}</span>
+        <div class="grid gap-4">
+          <article
+            v-for="pillar in focusPillars"
+            :key="pillar.index"
+            class="flex items-start gap-4 rounded-sm border border-border border-l-[3px] border-l-accent bg-surface p-6 transition-colors duration-200 hover:border-border-strong hover:border-l-accent hover:bg-surface-elevated"
+          >
+            <span class="pt-0.5 font-mono text-xs font-semibold text-accent">
+              {{ pillar.index }}
+            </span>
             <div>
-              <h3 class="pillar-title">{{ pillar.title }}</h3>
-              <p class="pillar-detail">{{ pillar.detail }}</p>
+              <h3 class="mb-1 font-display text-[1.0625rem] font-bold text-text">
+                {{ pillar.title }}
+              </h3>
+              <p class="text-[0.9375rem] text-text-muted">{{ pillar.detail }}</p>
             </div>
           </article>
         </div>
@@ -48,58 +61,3 @@ const focusPillars = [
     </div>
   </section>
 </template>
-
-<style scoped>
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
-}
-
-.about-copy {
-  display: grid;
-  gap: 1.15rem;
-  color: var(--color-text-muted);
-  font-size: 1.03125rem;
-}
-
-.about-pillars {
-  display: grid;
-  gap: 1rem;
-}
-
-.pillar-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  border-left: 3px solid var(--color-accent);
-}
-
-.pillar-index {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  padding-top: 0.15rem;
-}
-
-.pillar-title {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.25rem;
-}
-
-.pillar-detail {
-  font-size: 0.9375rem;
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 860px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
