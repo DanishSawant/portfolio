@@ -14,9 +14,9 @@ export const profile = {
   summary:
     'A highly motivated engineer with a strong passion for data analysis, machine learning, and problem-solving. Skilled in applying computational techniques to real-world systems, backed by full-stack production experience in Vue 3, FastAPI, and SQLAlchemy alongside a solid foundation in Data Structures & Algorithms.',
   aboutParagraphs: [
-    'I am currently pursuing a Master of Data Science at RMIT University in Melbourne, Australia (2026–2028), building on my B.Tech in Computer Science and Engineering from MIT ADT University, Pune (CGPA: 8.39).',
+    'I am currently pursuing a Master of Data Science at RMIT University in Melbourne, Australia (2026–2028), building on my B.Tech in Computer Science and Engineering from MIT ADT University, Pune.',
     'Previously, as a Solutions Developer at Aurochs Software, I engineered core sales and stock transfer modules for a Pharma Management system using Vue 3, Quasar, Pinia, FastAPI, and SQLAlchemy, and built analytics dashboards with automated reporting.',
-    'My focus sits at the intersection of reliable software engineering and applied AI—combining clean frontend architecture, modular Python backends, and practical Machine Learning workflows.',
+    'My focus sits at the intersection of reliable software engineering and applied AI combining clean frontend architecture, modular Python backends, and practical Machine Learning workflows.',
   ],
   highlights: [
     { label: 'Current Study', value: 'Master of Data Science · RMIT' },
@@ -33,7 +33,7 @@ export const profile = {
 export const skillGroups = [
   {
     category: 'Languages',
-    items: ['Python', 'JavaScript', 'Java', 'C', 'C++', 'SQL', 'HTML5', 'CSS3'],
+    items: ['Python', 'Java', 'C++', 'C', 'SQL', 'HTML5', 'CSS3', 'JavaScript'],
   },
   {
     category: 'Frameworks & Libraries',
